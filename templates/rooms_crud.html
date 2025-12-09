@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>CRUD de Habitaciones</h1>
+
+<h2>Agregar habitación</h2>
+<form method="POST">
+    <label>Número:</label>
+    <input type="text" name="numero" required><br>
+    <label>Tipo:</label>
+    <select name="tipo">
+        <option value="Estándar">Estándar</option>
+        <option value="Doble">Doble</option>
+        <option value="Suite">Suite</option>
+        <option value="Deluxe">Deluxe</option>
+    </select><br>
+    <label>Precio por noche:</label>
+    <input type="number" name="precio" required><br>
+    <label>Capacidad adultos:</label>
+    <input type="number" name="adultos" required><br>
+    <label>Capacidad niños:</label>
+    <input type="number" name="ninos" required><br>
+    <label>Descripción:</label>
+    <input type="text" name="descripcion"><br>
+    <button type="submit">Agregar</button>
+</form>
+
+<h2>Habitaciones existentes</h2>
+<table border="1">
+<tr>
+    <th>Número</th>
+    <th>Tipo</th>
+    <th>Precio</th>
+    <th>Adultos</th>
+    <th>Niños</th>
+    <th>Descripción</th>
+    <th>Acciones</th>
+</tr>
+{% for room in rooms %}
+<tr>
+    <td>{{ room.numero }}</td>
+    <td>{{ room.tipo }}</td>
+    <td>{{ room.precio_noche }}</td>
+    <td>{{ room.capacidad_adultos }}</td>
+    <td>{{ room.capacidad_ninos }}</td>
+    <td>{{ room.descripcion }}</td>
+    <td>
+        <a href="{{ url_for('edit_room', room_id=room._id) }}">Editar</a> | 
+        <a href="{{ url_for('delete_room', room_id=room._id) }}" class="delete-room">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Reservar habitación</h1>
+
+<form method="POST" id="reservationForm">
+
+    <!-- Selección de habitación -->
+    <label>Selecciona habitación:</label>
+    <select name="habitacion" id="habitacionSelect" required>
+        {% for room in rooms %}
+            <option value="{{ room._id }}" data-precio="{{ room.precio_noche }}">
+                {{ room.tipo }} - {{ room.descripcion }} - ${{ room.precio_noche }} por noche
+            </option>
+        {% endfor %}
+    </select><br>
+
+    <!-- Fechas -->
+    <label>Fecha check-in:</label>
+    <input type="date" name="checkin" id="checkin" required><br>
+
+    <label>Fecha check-out:</label>
+    <input type="date" name="checkout" id="checkout" required><br>
+
+    <!-- Noches (oculto para el usuario) -->
+    <input type="hidden" name="noches" id="noches">
+
+    <!-- Mostrar noches calculadas -->
+    <label>Noches:</label>
+    <input type="number" id="noches_visible" readonly><br>
+
+    <!-- Cantidad de personas -->
+    <label>Adultos:</label>
+    <input type="number" name="adultos" min="1" required><br>
+
+    <label>Niños:</label>
+    <input type="number" name="ninos" min="0" required><br>
+
+    <!-- Servicios adicionales -->
+    <label>Servicios adicionales:</label><br>
+    <input type="checkbox" name="servicios" value="Desayuno"> Desayuno incluido<br>
+    <input type="checkbox" name="servicios" value="Transporte"> Transporte aeropuerto<br>
+    <input type="checkbox" name="servicios" value="Cama extra"> Cama extra<br>
+    <input type="checkbox" name="servicios" value="Estacionamiento"> Estacionamiento<br>
+    <input type="checkbox" name="servicios" value="Spa"> Acceso a spa/gimnasio<br>
+
+    <!-- Método de pago -->
+    <label>Método de pago:</label>
+    <select name="metodo_pago" required>
+        <option value="tarjeta">Tarjeta</option>
+        <option value="deposito">Depósito</option>
+        <option value="pago_completo">Pago completo anticipado</option>
+    </select><br>
+
+    <label>Nombre en tarjeta:</label>
+    <input type="text" name="nombre_tarjeta"><br>
+
+    <label>Últimos 4 dígitos:</label>
+    <input type="text" name="ultimos_4_digitos"><br>
+
+    <!-- Precio total -->
+    <label>Precio total:</label>
+    <input type="number" name="precio_total" id="precio_total" readonly><br>
+
+    <button type="submit">Reservar</button>
+</form>
+
+<script>
+function calcularPrecio() {
+    const checkin = new Date(document.getElementById('checkin').value);
+    const checkout = new Date(document.getElementById('checkout').value);
+    const nochesInput = document.getElementById('noches');
+    const nochesVisible = document.getElementById('noches_visible');
+    const precioInput = document.getElementById('precio_total');
+    const habitacionSelect = document.getElementById('habitacionSelect');
+
+    if (checkin && checkout && checkout > checkin) {
+        const diffTime = checkout - checkin;
+        const noches = diffTime / (1000 * 60 * 60 * 24);
+
+        nochesInput.value = noches;
+        nochesVisible.value = noches;
+
+        const precioNoche = parseFloat(habitacionSelect.selectedOptions[0].dataset.precio);
+        precioInput.value = (precioNoche * noches).toFixed(2);
+
+    } else {
+        nochesInput.value = 0;
+        nochesVisible.value = 0;
+        precioInput.value = 0;
+    }
+}
+
+document.getElementById('checkin').addEventListener('change', calcularPrecio);
+document.getElementById('checkout').addEventListener('change', calcularPrecio);
+document.getElementById('habitacionSelect').addEventListener('change', calcularPrecio);
+</script>
+
+{% endblock %}

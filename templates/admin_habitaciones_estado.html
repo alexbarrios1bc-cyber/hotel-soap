@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block contenido %}
+
+<h2>Estado de Habitaciones</h2>
+<p>Aquí puedes ver qué habitaciones están reservadas y cuáles están disponibles.</p>
+
+<!-- HABITACIONES LIBRES -->
+<h3 style="color: green;">✔ Habitaciones Libres</h3>
+
+{% if libres %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Precio por Noche</th>
+    </tr>
+
+    {% for h in libres %}
+    <tr>
+        <td>{{ h.numero }}</td>
+        <td>{{ h.tipo }}</td>
+        <td>${{ "%.2f"|format(h.precio if h.precio is not none else 0) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay habitaciones libres en este momento.</p>
+{% endif %}
+
+
+<br><br>
+
+<!-- HABITACIONES OCUPADAS -->
+<h3 style="color: red;">✖ Habitaciones Ocupadas</h3>
+
+{% if ocupadas %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Precio por Noche</th>
+        <th>Cliente</th>
+    </tr>
+
+    {% for h in ocupadas %}
+    <tr>
+        <td>{{ h.numero }}</td>
+        <td>{{ h.tipo }}</td>
+        <td>${{ "%.2f"|format(h.precio if h.precio is not none else 0) }}</td>
+        <td>{{ h.cliente }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay habitaciones ocupadas en este momento.</p>
+{% endif %}
+
+{% endblock %}

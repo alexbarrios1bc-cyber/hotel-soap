@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Registro de usuario</h1>
+<form method="POST">
+    <label>Nombre completo:</label>
+    <input type="text" name="nombre" required><br>
+
+    <label>Usuario:</label>
+    <input type="text" name="username" required><br>
+
+    <label>Contraseña:</label>
+    <input type="password" name="password" required><br>
+
+    <label>Teléfono:</label>
+    <input type="text" name="telefono" required><br>
+
+    <label>Correo:</label>
+    <input type="email" name="correo" required><br>
+
+    <button type="submit">Registrarse</button>
+</form>
+<p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+{% endblock %}

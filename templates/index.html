@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Bienvenido al Hotel</h1>
+{% if session.get('user_id') %}
+<p>Hola, {{ session.get('rol') }} | <a href="{{ url_for('logout') }}">Cerrar sesión</a></p>
+<p><a href="{{ url_for('reservations') }}">Hacer una reservación</a></p>
+{% else %}
+<p><a href="{{ url_for('login') }}">Iniciar sesión</a> o <a href="{{ url_for('register') }}">Registrarse</a></p>
+{% endif %}
+{% endblock %}

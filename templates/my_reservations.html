@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<div class="reservations-header">
+    <h1>🏨 Mis Reservaciones</h1>
+    <p>Gestiona y visualiza todas tus reservas en Hotel</p>
+</div>
+
+{% if reservations %}
+    <div class="reservations-grid">
+        {% for res in reservations %}
+        <div class="reservation-card">
+            <div class="reservation-header">
+                <span class="reservation-number">#{{ res.numero_reserva }}</span>
+                <span class="reservation-status status-{{ res.estado }}">
+                    {{ res.estado|title }}
+                </span>
+            </div>
+            
+            <div class="reservation-details">
+                <div class="detail-item">
+                    <span class="detail-label">Habitación:</span>
+                    <span class="detail-value">
+                        {% for room_id in res.habitaciones %}
+                            {% set room = rooms | selectattr("_id","equalto",room_id) | first %}
+                            {{ room.tipo if room else "Habitación eliminada" }}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Check-in:</span>
+                    <span class="detail-value">{{ res.fecha_checkin }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Check-out:</span>
+                    <span class="detail-value">{{ res.fecha_checkout }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Noches:</span>
+                    <span class="detail-value">{{ res.noches }}</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Huéspedes:</span>
+                    <span class="detail-value">{{ res.adultos }} adultos, {{ res.ninos }} niños</span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">Precio Total:</span>
+                    <span class="detail-value">${{ "%.2f"|format(res.precio_total) }}</span>
+                </div>
+                
+                {% if res.servicios_adicionales %}
+                <div class="detail-item">
+                    <span class="detail-label">Servicios:</span>
+                    <span class="detail-value">{{ res.servicios_adicionales|join(', ') }}</span>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="reservation-actions">
+
+                {% if res.estado != "cancelada" %}
+                    <a href="{{ url_for('cancel_reservation', numero=res.numero_reserva) }}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('¿Estás seguro de que deseas cancelar esta reserva?')">
+                       🗑️ Cancelar Reserva
+                    </a>
+                {% else %}
+                    <span class="btn btn-danger" style="background-color: #95a5a6; cursor: not-allowed;">
+                        ❌ Reserva Cancelada
+                    </span>
+                {% endif %}
+                
+                <a href="{{ url_for('download_xml', numero=res.numero_reserva) }}" 
+                   class="btn btn-success">
+                   📄 Descargar XML
+                </a>
+
+                <a class="btn btn-primary" href="/cliente_pdf/{{ res.numero_reserva }}">
+                    📑 Descargar PDF (Cliente)
+                </a>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="no-reservations">
+        <div style="text-align: center; padding: 60px 20px;">
+            <h2 style="color: #7f8c8d; margin-bottom: 20px;">📭 No tienes reservaciones</h2>
+            <p style="color: #95a5a6; margin-bottom: 30px; font-size: 1.1rem;">
+                Aún no has realizado ninguna reserva en nuestro hotel.
+            </p>
+            <a href="{{ url_for('reservations') }}" class="btn" style="font-size: 1.1rem;">
+                🏨 Realizar Mi Primera Reserva
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

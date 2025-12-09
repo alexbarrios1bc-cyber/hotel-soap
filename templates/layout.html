@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel - Sistema de Reservas</title>
+    
+    <!-- CSS general -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    {% if session.get('rol') == 'admin' %}
+        <!-- CSS admin -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    {% elif session.get('rol') == 'cliente' %}
+        <!-- CSS cliente -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/client.css') }}">
+    {% endif %}
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">🏠 Inicio</a></li>
+                {% if session.get('user_id') %}
+                    {% if session.get('rol') == 'admin' %}
+                        <li><a href="{{ url_for('admin_dashboard') }}">⚙️ Panel Admin</a></li>
+                        <li><a href="{{ url_for('rooms_crud') }}">🏨 Habitaciones</a></li>
+                        <li><a href="/admin/habitaciones_estado">Estado de Habitaciones</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('reservations') }}">📅 Nueva Reserva</a></li>
+                        <li><a href="{{ url_for('my_reservations') }}">📋 Mis Reservas</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('logout') }}">🚪 Cerrar sesión</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">🔑 Iniciar sesión</a></li>
+                    <li><a href="{{ url_for('register') }}">📝 Registrarse</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="content-wrapper">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <ul class="flashes">
+                            {% for msg in messages %}
+                                <li>{{ msg }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+
+                {% block contenido %}
+                <!-- Aquí se cargará el contenido específico de cada página -->
+                {% endblock %}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Hotel</p>
+    </footer>
+
+    <!-- JS general -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% if session.get('rol') == 'admin' %}
+        <!-- JS admin -->
+        <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+    {% elif session.get('rol') == 'cliente' %}
+        <!-- JS cliente -->
+        <script src="{{ url_for('static', filename='js/client.js') }}"></script>
+    {% endif %}
+</body>
+</html>

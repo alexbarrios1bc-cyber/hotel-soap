@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Panel Administrador</h1>
+
+<h2>Habitaciones</h2>
+<p><a href="{{ url_for('rooms_crud') }}">Gestionar Habitaciones</a></p>
+
+<h2>Reservaciones</h2>
+<table border="1">
+<tr>
+    <th>Número Reserva</th>
+    <th>Usuario ID</th>
+    <th>Check-in</th>
+    <th>Check-out</th>
+    <th>Precio</th>
+    <th>XML</th>
+    <th>XML → PDF</th>
+</tr>
+
+{% for r in reservations %}
+<tr>
+    <td>{{ r.numero_reserva }}</td>
+    <td>{{ r.user_id }}</td>
+    <td>{{ r.fecha_checkin }}</td>
+    <td>{{ r.fecha_checkout }}</td>
+    <td>{{ r.precio_total }}</td>
+
+    <td>
+        <a href="{{ url_for('download_xml', numero=r.numero_reserva) }}">
+            Descargar XML
+        </a>
+    </td>
+
+    <td>
+        <a href="{{ url_for('xml_to_pdf', numero=r.numero_reserva) }}">
+            Descargar XML en PDF
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+{% endblock %}

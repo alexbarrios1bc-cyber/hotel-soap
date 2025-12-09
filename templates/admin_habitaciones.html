@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Estado de Habitaciones</h1>
+
+{% if habitaciones %}
+<table border="1" cellspacing="0" cellpadding="8">
+    <tr>
+        <th>Habitación</th>
+        <th>Tipo</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        <th>Cliente</th>
+    </tr>
+
+    {% for h in habitaciones %}
+    <tr>
+        <td>{{ h.numero if h.numero is defined else h.room_number }}</td>
+        <td>{{ h.tipo }}</td>
+        <td>${{ "%.2f"|format(h.precio if h.precio is not none else 0) }}</td>
+        <td>
+            {% if h.estado == "Reservada" %}
+                <span style="color:red; font-weight:bold;">Reservada</span>
+            {% else %}
+                <span style="color:green; font-weight:bold;">Libre</span>
+            {% endif %}
+        </td>
+        <td>{{ h.cliente if h.cliente is defined else '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No se encontraron habitaciones.</p>
+{% endif %}
+
+{% endblock %}
